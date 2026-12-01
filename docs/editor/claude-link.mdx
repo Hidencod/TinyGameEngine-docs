@@ -49,6 +49,37 @@ Then quit Claude Desktop and start it again.
 
 **4. Open a project.** The editor connects while a project is open. Start Claude (or a new Claude Code session) and ask away.
 
+## Let Claude import your files (optional)
+
+Claude can bring pictures, sounds, fonts, models and videos from your computer into the project, but only from folders you choose. Until you choose one, it can't import any.
+
+Add `--files` and the full path of a folder to the link's setup. Use it again for each extra folder.
+
+With **Claude Code**, add the link again:
+
+```bash
+claude mcp remove tiny-game-engine
+claude mcp add tiny-game-engine -- node "C:/Users/you/Documents/TinyGameEngine/claude-link.mjs" --files "C:/Users/you/Documents/GameArt"
+```
+
+With **Claude Desktop**, add both to `args`, then quit Claude Desktop and start it again:
+
+```json
+"args": ["C:/Users/you/Documents/TinyGameEngine/claude-link.mjs", "--files", "C:/Users/you/Documents/GameArt"]
+```
+
+Subfolders are included. Links that lead out of the folder are refused.
+
+| | |
+| --- | --- |
+| **Pictures** | png, jpg, webp, gif, bmp, hdr, exr |
+| **Sounds** | mp3, ogg, wav, m4a, aac |
+| **Fonts** | ttf, otf, woff, woff2 |
+| **Models** | glb, gltf, fbx, obj (with its mtl), stl |
+| **Videos** | mp4, webm, m4v |
+
+Claude can import up to 20 files at a time, 50 MB together.
+
 ## Using it
 
 Say what you want, as you would to a person:
@@ -89,12 +120,13 @@ For a batch of work (ten coins, a HUD and the events for them), Claude can send 
 
 ### Play tests
 
-After building gameplay, Claude runs the game in the editor's dock to test it. It can hold keys on a timeline (walk, jump, press Enter at 2 seconds) and tap on-screen buttons by name, then gets back:
+After building gameplay, Claude runs the game in the editor's dock to test it. It can hold keys on a timeline (walk, jump, press Enter at 2 seconds) and tap UI elements by name. It can also tap one part of an [HTML element](../world/ui#html) (by CSS selector, such as `#play`) or choose an option in a Dropdown. Then it gets back:
 
 - errors and log messages,
+- what each tap landed on, or why it missed (hidden or covered, disabled, no such part or option),
 - where the objects it follows went, second by second, and which vehicle they ride,
-- the values of variables, and the texts shown on screen,
-- a picture of the game screen at the end, with its UI, and pictures at the moments it asks for (the top of a jump, a pickup as it goes).
+- the values of variables, and the texts shown on screen, HTML elements included,
+- a picture of the game screen at the end, with its UI (images, HTML elements and your fonts; anything that can't be drawn, such as an iframe, is named), and pictures at the moments it asks for (the top of a jump, a pickup as it goes).
 
 A test can run up to two minutes of game time. To check the end of a level without playing all of it, Claude can set variables when the test starts (the timer at 3 seconds, the score one coin short), and your project stays as it was.
 
@@ -123,6 +155,8 @@ Changes Claude makes close together (within a minute, with nothing of yours in b
 | **Objects** | Add shapes, models and empty objects, copy them, move, rename, parent, hide, delete. Objects with the same name are one object type, so a change to "Coin" changes every coin. |
 | **Components and behaviors** | Add, change and remove any component (collider, rigidbody, light, UI, particles, sound…) and behavior (platformer, car, camera follow…). Field names and values are checked. |
 | **Models** | Search the free model library and bring models into the project. |
+| **Fonts** | Find the free fonts, look at them and bring them into the project. |
+| **Your files** | Import pictures, sounds, fonts, models and videos from the [folders you allow](#let-claude-import-your-files-optional). |
 | **Sounds and music** | Add the free sound effects (coins, jumps, hits, explosions, menu clicks, engine loops), make retro sound effects from presets (coin, jump, laser, explosion, power-up…), write music as notes, and make beats and songs in the [beat maker](../world/sound#make-a-beat) (drums, bass lines, chords, patterns put together into a song, the mixer), which you can then open with **Edit beat** and change by hand, or ask Claude to change. Claude can't hear them: listen with ▶ in Files and say what to change. |
 | **Pictures** | Draw pictures (icons, patterns, simple sprites and sprite sheets, textures) and redraw them in place. Claude sees each picture it draws. |
 | **2D** | Bring in the bundled 2D platformer art as ready sprites (hero, slime, coin, flag, spikes, tiles, hills), turn any picture into a sprite sheet with frames and animations, add sprite objects, and paint and read tilemaps. |
@@ -131,7 +165,7 @@ Changes Claude makes close together (within a minute, with nothing of yours in b
 | **Scene and project** | The environment (sky, fog, light) and project settings, including the joystick and on-screen buttons. |
 | **Baked lighting** | Mark objects as static, set lights to Baked or Mixed, add light probe volumes, and run [Generate Lighting](../world/baked-lighting) (or clear it), with its settings. Mark occluders and occludees and bake [occlusion culling](../world/occlusion-culling). |
 | **Tests** | Save [gameplay tests](./tests) (keys and taps on a timeline, checks that must be true), run them and read which checks failed. |
-| **Looking** | A picture of the editor's view (as you see it, side on with the whole level in frame, or close up on the objects it names, with collider outlines when it asks), where each collider is in the world, play tests, and a check of the whole project. |
+| **Looking** | Any picture or font in the project or the free library, a picture of the editor's view (as you see it, side on with the whole level in frame, or close up on the objects it names, with collider outlines when it asks), where each collider is in the world, play tests, and a check of the whole project. |
 
 Claude works on the scene open in the editor. When it makes a scene or moves on to another one, the editor opens that scene, so you see each change where it happens.
 
@@ -139,7 +173,7 @@ Claude works on the scene open in the editor. When it makes a scene or moves on 
 
 - **One Claude at a time.** The link uses port 7310 on your computer, and one Claude session holds it. A second session waits and takes over when the first one closes. In Claude Code, `/mcp` reconnects the link.
 - **Keep the editor open.** Claude works through the open editor tab. If you close it, Claude asks you to open it again.
-- **Only the editor can connect.** The link answers only the editor's own site, so other web pages can't reach it.
+- **Only the editor can connect.** The link answers only the editor's own site (and an editor running on your own computer), so other web pages can't reach it, published games included. Your files are sent only when Claude imports them: the editor can't ask for them.
 - **It is your project.** Claude changes what you ask for and keeps the rest. Save, or keep a [backup](../publish/backup), before big changes, as you would with any edit.
 
 ## When it doesn't work
@@ -150,4 +184,6 @@ Claude works on the scene open in the editor. When it makes a scene or moves on 
 | Claude has **no Tiny Game Engine tools** | In Claude Code, run `claude mcp list` and check the path in the command. Restart Claude Desktop after changing its config. |
 | The link **never connects** | Another Claude session may be holding it: close that session, or run `/mcp` in the one you want. Check that Node.js is 20 or newer (`node --version`). |
 | **New tools are missing** after an editor update | Reload the editor tab, then run `/mcp` in Claude Code (or restart Claude Desktop). |
+| Claude says **no folder is allowed** | Add `--files` and a folder to the link's setup: see [Let Claude import your files](#let-claude-import-your-files-optional). |
+| Claude says the link **is older than this tool** | Download `claude-link.mjs` again, put it where the old one was and reconnect. |
 | A play test shows **only the end picture** | The link file is older than the editor: download `claude-link.mjs` again and put it where the old one was. |
