@@ -366,6 +366,8 @@ function start() {
 
 `entity.setHTML(markup)` replaces all of it.
 
+A `<form>` without an `action` never reloads the page. Use **On HTML clicked** on its send button, or **On HTML changed** on its fields, to read what the player typed.
+
 A script on the HTML element also gets two hooks. `id` is the `id` of the part clicked or changed, or of the nearest element around it that has one:
 
 ```js

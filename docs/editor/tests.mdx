@@ -30,7 +30,7 @@ While the tests run, the game plays in the editor (fast, frame by frame), so you
 
 When a project has tests, **Publish** (and **Update**) and every **Build** in the [Build panel](../publish/build) (Web, Android, Windows, Linux) run them first. If they all pass, it goes on as usual. If one fails, you see which ones and choose **Open tests** to fix them, or go ahead anyway. The **Run before publish / build** switch at the top of the Tests panel turns this off for the project.
 
-A test fails when one of its checks is false, or when the game shows a runtime error, a tap misses (its target is hidden, covered or disabled, or the part or option isn't there), or the test sets a variable the game doesn't have.
+A test fails when one of its checks is false, or when the game shows a runtime error, a tap misses (its target is hidden, covered or disabled, or the part or option isn't there, or it can't be typed into), or the test sets a variable the game doesn't have.
 
 ## Record a test by playing
 
@@ -40,11 +40,14 @@ The new test has everything you did as its **inputs**:
 
 - Keys you held, at the moments you held them.
 - On-screen buttons as the keys they stand for (Jump → Space), and the joystick as arrow keys, so a test recorded on a phone also runs on a computer.
-- UI buttons you tapped.
+- Buttons and Toggles you tapped, the options you chose in Dropdowns, and clicks on parts of [HTML elements](../world/ui#html).
+- What you typed into Input fields and HTML text boxes, as the finished text. **Passwords and PINs are saved as zeros** (one for each character), because tests are saved in your project. If the game checks the password, put a test one in its place.
 
 Under **Suggested** are checks for what changed while you played: a variable (`Score = 30`), the scene (`scenename() = "Level 2"`), how many of an object are left (`Coin.count = 2`), and who moved (`Player.x > 8`). Tap one to add it, or **+ all**.
 
 The test then plays your recording back exactly, frame by frame. Joystick moves come back at full tilt, so a check on how far something moved may need a little room.
+
+A test enters each text all at once, so *On value changed* runs once for the whole text, not once for each letter. Don't add a suggested check that counts those changes (such as `Changes = 5`): it would fail.
 
 ## Making a test
 
@@ -54,7 +57,7 @@ Tap **+ New test**, or **✏** on a test to change it.
 | --- | --- |
 | **Scene** | Where the game starts. **★** = the start scene, through the loading screen, as a player would start it. |
 | **Seconds** | How long the test plays (game time, up to 120 s). |
-| **Inputs** | What the player does. **+ ⌨** holds a key (or an on-screen button's key) from **at** for **hold** seconds. **+ 👆** taps a UI element at **at** seconds. |
+| **Inputs** | What the player does. **+ ⌨** holds a key (or an on-screen button's key) from **at** for **hold** seconds. **+ 👆** taps a UI element at **at** seconds. An input that types also has a box for its text, with **↵** at the end to press Enter. Recording makes these inputs, and so can Claude. |
 | **Set** | Variables set after the first frame (after *On start of scene*), to start in a certain state: `TimeLeft` = 2 to test the end of the timer, `Lives` = 1 to test game over. Global, scene and static event variables all work. |
 | **Checks** | Expressions that must be true, in the same form as event expressions. |
 

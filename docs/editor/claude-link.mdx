@@ -80,6 +80,8 @@ Subfolders are included. Links that lead out of the folder are refused.
 
 Claude can import up to 20 files at a time, 50 MB together.
 
+When you change a file on your computer, ask Claude to **replace** it. Everything that uses it shows the new version. A picture that can't be read, or an OBJ, FBX or STL that can't be converted, never replaces the one you have. Other kinds of file aren't checked first. **Undo doesn't bring the old file back**, so keep a copy.
+
 ## Using it
 
 Say what you want, as you would to a person:
@@ -120,10 +122,10 @@ For a batch of work (ten coins, a HUD and the events for them), Claude can send 
 
 ### Play tests
 
-After building gameplay, Claude runs the game in the editor's dock to test it. It can hold keys on a timeline (walk, jump, press Enter at 2 seconds) and tap UI elements by name. It can also tap one part of an [HTML element](../world/ui#html) (by CSS selector, such as `#play`) or choose an option in a Dropdown. Then it gets back:
+After building gameplay, Claude runs the game in the editor's dock to test it. It can hold keys on a timeline (walk, jump, press Enter at 2 seconds) and tap UI elements by name. It can also tap one part of an [HTML element](../world/ui#html) (by CSS selector, such as `#play`) or choose an option in a Dropdown or an HTML list. It can type into Input fields and HTML text boxes, and press Enter to send a form. A typed text goes in all at once, so *On value changed* runs once. Then it gets back:
 
 - errors and log messages,
-- what each tap landed on, or why it missed (hidden or covered, disabled, no such part or option),
+- what each tap landed on, or why it missed (hidden or covered, disabled, no such part or option), and what its typing left in the box (for a password, only how long it is),
 - where the objects it follows went, second by second, and which vehicle they ride,
 - the values of variables, and the texts shown on screen, HTML elements included,
 - a picture of the game screen at the end, with its UI (images, HTML elements and your fonts; anything that can't be drawn, such as an iframe, is named), and pictures at the moments it asks for (the top of a jump, a pickup as it goes).
@@ -157,6 +159,7 @@ Changes Claude makes close together (within a minute, with nothing of yours in b
 | **Models** | Search the free model library and bring models into the project. |
 | **Fonts** | Find the free fonts, look at them and bring them into the project. |
 | **Your files** | Import pictures, sounds, fonts, models and videos from the [folders you allow](#let-claude-import-your-files-optional). |
+| **Packages** | Find packages in the [package registry](./packages), install them, update them when you ask, and remove them. Items you already have stay as they are unless you ask for an update, which overwrites your changes to them. Claude can't publish packages or install editor scripts: those run in the editor, so only you can add them, in the Packages window. |
 | **Sounds and music** | Add the free sound effects (coins, jumps, hits, explosions, menu clicks, engine loops), make retro sound effects from presets (coin, jump, laser, explosion, power-up…), write music as notes, and make beats and songs in the [beat maker](../world/sound#make-a-beat) (drums, bass lines, chords, patterns put together into a song, the mixer), which you can then open with **Edit beat** and change by hand, or ask Claude to change. Claude can't hear them: listen with ▶ in Files and say what to change. |
 | **Pictures** | Draw pictures (icons, patterns, simple sprites and sprite sheets, textures) and redraw them in place. Claude sees each picture it draws. |
 | **2D** | Bring in the bundled 2D platformer art as ready sprites (hero, slime, coin, flag, spikes, tiles, hills), turn any picture into a sprite sheet with frames and animations, add sprite objects, and paint and read tilemaps. |

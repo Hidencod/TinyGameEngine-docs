@@ -46,7 +46,7 @@ With the mouse over the 3D view:
 | **Ctrl + R** | Loop cut through the edge under the mouse: **Loop cuts** new loops around the ring of four-sided faces it crosses. |
 | **Ctrl + B** | Bevel the picked edges by **Bevel (m)**. |
 | **M** | Merge the picked corners (where **Merge at** says), or collapse the picked edges or faces. |
-| **K** | Knife: see [Knife](#knife) below. **Enter** cuts, **Backspace** takes the last point back, **Esc** stops, **Z** cut through, **C** 45° steps, **Ctrl** edge middles. |
+| **K** | Knife: see [Knife](#knife) below. **Enter** cuts, **Backspace** takes the last point back, **Esc** stops, **Z** cut through, **C** 45° steps, **Ctrl** edge middles, **L** cut along a line. |
 | **A · Alt+A · Ctrl+I** | Pick everything · nothing · the rest. |
 | **X** or **Delete** | Delete the picks. |
 
@@ -59,19 +59,36 @@ With the mouse over the 3D view:
 | Faces | **Subdivide** | Splits each face from the middle of its sides (a square becomes four). |
 | Faces | **Bridge** | Two faces with as many corners, apart: both go and a tube of faces joins their outlines. Inset the top and bottom of a block, then bridge the two inner faces, for a hole right through it. |
 | Faces | **Merge** | Collapses each group of touching faces into one corner at its middle (Blender's Collapse): a box's top becomes the tip of a pyramid. |
+| Faces | **Dissolve** | Joins picked faces that share an edge into one face (ProBuilder's Merge Faces). Groups with a hole in the middle are skipped. |
+| Faces | **Detach** | Separates the faces from the rest of the mesh. **Detach to** → **New object** moves them to an object of their own, which you then edit. It gets the same look and place, and the collider if that is made from the mesh, but no scripts or behaviors. **Same mesh** keeps them here with corners of their own, so you can move them apart. |
 | Faces | **Flip** | Turns the faces to show the other side. |
 | Edges | **Extrude** | Open border edges only: a new face hangs off each edge, **Extrude (m)** out. |
 | Edges | **Loop cut** | New edge loops (**Loop cuts** of them) across the ring of four-sided faces through the first picked edge, splitting each into strips. The new loops are picked. |
 | Edges | **Bevel** | Each picked edge becomes a strip **Bevel (m)** wide, taking off the hard edge. **Bevel segments** 1 gives a flat slant; more give a rounded edge. Edges that meet are fine: pick every edge of a box (**Ctrl+A**) for a rounded box, with smooth corner patches where three bevels meet. Edges on an open border are skipped. |
 | Edges | **Split** | A new corner in the middle of each edge. |
 | Edges | **Bridge** | Two loops or chains of open border edges with as many edges each (two holes, two open ends): a band of faces joins them, lined up so it doesn't twist. Two edges that share a corner get a triangle across them. |
+| Edges | **Fill** | Closes the whole hole that each picked border edge is part of with one face. |
+| Edges | **Dissolve** | Joins the faces on both sides of each edge into one. Corners this leaves along a straight side go too, so dissolving a loop cut takes it back out. Unlike **Delete**, it leaves no hole. |
 | Edges | **Merge** | Collapses each chain of picked edges into one corner at its middle. |
 | Vertices | **Merge** | Joins the picked corners into one: at their middle, at the first picked or at the last picked (**Merge at**). |
 | Vertices | **Weld** | Joins every pair of corners closer than 1 cm (after moving corners onto each other). |
+| Vertices | **Fill** | Closes every hole that a picked corner touches. |
+| Vertices | **Dissolve** | Removes each corner and joins the faces around it into one. |
 | Any | **Delete** (or the **Delete** key) | Removes what is picked, and the faces that use it. |
 | Any | **Select all** | Picks everything of the current kind. |
 | Any | **Conform normals** | Turns faces that show the wrong side to match their neighbours. |
 | Any | **Center pivot** | Moves the object's origin to the middle of the mesh (the mesh stays where it was). |
+
+## Mirror
+
+Set **Mirror** to **X**, **Y** or **Z** to model both halves of something at once: a face, a car, a sword. The middle is the object's own origin, and the axis is the object's own, so it stays the same when you turn the object. **Center pivot** moves the origin to the middle of the mesh.
+
+- Pick things on one side. Their twins on the other side light up too, and do the same when you move, rotate, scale or extrude.
+- The buttons under **Select** work on both sides. **Loop cut** adds the loop on the other side too, unless one loop goes round both. **Bridge** can also join a pick to its own twin.
+- Corners on the middle stay on it, so the halves stay joined.
+- A corner only has a twin if there is one in the matching place (within 1 mm). Corners without a twin change on their own.
+
+**The Knife, Weld, Conform normals and Center pivot don't mirror.** Face materials, colours and UVs don't either. After a knife cut, press **Symmetrize** (shown while Mirror is on): it keeps the side of your picks, cuts the mesh at the middle and makes the other side its mirror image, with the same materials, colours and UVs. With nothing picked, it keeps the positive side (or the other one, if that side is empty).
 
 ## Knife
 
@@ -92,6 +109,18 @@ The bar at the bottom of the 3D view (and the keys) also have:
 | **45°** | **C** | The line from the last point goes straight across, up and down or at 45° on screen. |
 | **Undo point** | **Backspace** | Takes the last point back. |
 
+### Cut along a line
+
+Press **Line** on the bar (or **L**) to cut along one straight line. It's the easier way on a phone.
+
+1. Drag across the mesh to draw the line. It can start and end outside the mesh.
+2. Drag its round ends to adjust it. A drag anywhere else turns the view, and the line stays where it is on the screen. The thick orange part shows where it will cut.
+3. Press **Cut** (or **Enter**). **Clear line** (or **Backspace**) lets you draw a new one.
+
+The line cuts only the faces you can see. **Cut through** cuts the hidden ones too. If you pick faces first (in Face mode), **Picked faces** cuts only those. With **45°** on, the line turns in 45° steps as you drag an end. A face the line doesn't fully cross isn't cut.
+
+### After the cut
+
 The new edges are picked afterwards, ready to move, bevel or extrude. Points inside a face are fine as bends, but a line has to start and end on a corner or an edge: a part that ends inside a face is left out.
 
 ## Settings
@@ -99,7 +128,8 @@ The new edges are picked afterwards, ready to move, bevel or extrude. Points ins
 | Setting | What it does |
 | --- | --- |
 | **Vertices · edges · faces** | How many the mesh has (and, in brackets, how many are picked). |
-| **Smooth** | Smooth shading: faces meeting at a soft angle (under 60°) blend into each other. Off: every face is flat. |
+| **Smooth** | Smooth shading: faces meeting at less than the **Smoothing angle** blend into each other. Off: every face is flat. |
+| **Smoothing angle** | Shown with Smooth on: from 0 (every edge stays sharp) to 180. The default is 60. A cube's edges are 90°, so any value above 90 rounds them. |
 | **UV scale** | How many times the texture repeats per metre. Textures are laid on each face from the side it faces, so they line up across faces and keep their size when you stretch the mesh. |
 
 The material, shadows and baked lighting settings below work as on any shape.
