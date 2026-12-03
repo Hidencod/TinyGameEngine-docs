@@ -331,9 +331,9 @@ function onSubmit(text) {
 
 ## HTML element {/* #html */}
 
-An **HTML element** draws your own HTML and CSS, like Construct's HTML element. Use it for what the built-in UI does not have: a form with many fields, a table, rich text with links, an embedded video. **＋ Add → UI → HTML** makes one with a small card to start from.
+An **HTML element** draws your own HTML and CSS, like Construct's HTML element. Use it for what the built-in UI does not have: a form with many fields, a table, rich text with links, an embedded video. **＋ Add → UI → HTML** makes one with a small card to start from, whose colours, sizes and texts are already [properties](#html-properties).
 
-| Field (UI card → Code) | What it does |
+| Field (UI card → Code, closed until you open it) | What it does |
 | --- | --- |
 | **HTML** | The markup. |
 | **CSS** | Styles for that markup only. They cannot change the rest of your UI or the editor, and the rest cannot change them. The element's Text color and Font are inherited. |
@@ -344,14 +344,66 @@ The element is placed with its Rect Transform like any other, and **Raycast targ
 
 In the editor the markup is drawn without scripts or `on…` handlers, so opening a project never runs its code. In the game it runs as written.
 
+### Properties: change it without CSS {/* #html-properties */}
+
+You don't need to know CSS to change an HTML element. The values its code marks as properties show in the **Properties** group of the UI card, above **Code**, as ordinary fields: colour pickers, number fields, sliders, text boxes, picture pickers and switches. A change in a field rewrites only that value in the code, so the rest of the code stays exactly as written, and the **Code** editors show the change at once. Code you type there updates the fields the same way.
+
+Claude (the [Claude link](../editor/claude-link) and the in-editor assistant) writes every HTML element this way, so whatever it makes for you comes with its own fields.
+
+**CSS variables** in a `:host { }` rule at the top of the CSS are properties. Use them in the rules with `var(--name)`:
+
+```css
+:host {
+  --accent: #ff8a00;        /* colour picker */
+  --radius: 12px;           /* number, the unit kept */
+  --panel-opacity: 0.85;    /* 0..1 */
+  --font: system-ui;        /* text */
+}
+.card { background: var(--accent); border-radius: var(--radius); opacity: var(--panel-opacity); }
+```
+
+| Written as | Field |
+| --- | --- |
+| A colour: `#ff8a00`, `rgb(…)`, `hsl(…)`, `white` | Colour picker. A colour with transparency keeps it. |
+| A number with or without a unit: `12px`, `1.5rem`, `40%`, `3` | Number field, with the unit shown beside it. |
+| A number with a range in a comment after it: `0.85; /* 0..1 */` | Slider over that range. |
+| Anything else | Text box. |
+
+**Marked parts** of the HTML are properties too. Give a part `data-field="name"`:
+
+```html
+<h1 data-field="title">Game Over</h1>
+<img data-field="icon" data-asset="">
+<div data-field="bonus" data-toggle hidden>Bonus round!</div>
+<p data-field="score" data-label="Final score">0</p>
+```
+
+| Part | Field |
+| --- | --- |
+| A part with only text in it | Text box (several lines when the text has them). |
+| `<img>` | Picture picker: a picture from your project. |
+| `<input>` | Its value; a checkbox is a switch for ticked. |
+| Any part with `data-toggle` | Switch: off hides the part (`hidden`). |
+
+`data-label` gives the field a clearer name; without it the name comes from the field or variable (`panel-opacity` → *Panel opacity*). Parts with the same `data-field` share one field and all change together.
+
+While the game runs, **Set HTML property** changes a property and `Form.htmlProperty("name")` reads it (numbers as numbers, switches as 1 or 0). A bare number keeps the unit the property was written with, so **Set HTML property** `"radius"` to `20` makes it `20px`. A picture property takes a picture's name, a switch takes 1 / 0 or true / false. A name with `--` (`"--accent"`) always means the CSS variable; without it a `data-field` part comes first. In scripts:
+
+```js
+entity.setHTMLProperty('accent', '#22c55e');
+entity.setHTMLProperty('title', 'You win!');
+const r = entity.htmlProperty('radius'); // 12
+```
+
 | Event | When |
 | --- | --- |
 | **On HTML clicked** ⚡ | Something the CSS selector names was clicked, or something inside it: `"#buy"`, `".item"`, `"button"`. Leave it empty for anywhere. |
 | **On HTML changed** ⚡ | A text box, checkbox or list the selector names was changed. |
 | **Set HTML content** (action) | Sets the content of what the selector names. **As text** shows exactly what it is given, so a name a player typed can never become markup. **As HTML** uses it as markup. With an empty selector it replaces the whole element. |
+| **Set HTML property** (action) | Sets a [property](#html-properties): a CSS variable or a `data-field` part. |
 | **Set HTML attribute** / **Set HTML style** / **Set HTML class** (actions) | Set or remove an attribute (`src`, `disabled`), set one CSS property, or add, remove or switch a class. |
 
-Expressions: `Form.htmlValue("#name")` (a text box's or list's value, 1 or 0 for a checkbox), `Form.htmlText("#score")`, `Form.htmlAttr("#pic", "src")`, and `Form.htmlClickedId()`, the `id` of what was clicked (or of the nearest element around it that has one).
+Expressions: `Form.htmlProperty("title")`, `Form.htmlValue("#name")` (a text box's or list's value, 1 or 0 for a checkbox), `Form.htmlText("#score")`, `Form.htmlAttr("#pic", "src")`, and `Form.htmlClickedId()`, the `id` of what was clicked (or of the nearest element around it that has one).
 
 In scripts, `entity.htmlRoot` is the element's shadow root, so the whole DOM API is there:
 

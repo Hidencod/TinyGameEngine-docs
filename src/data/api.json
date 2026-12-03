@@ -471,6 +471,20 @@
           "doc": "HTML element: replace all its markup (the CSS stays)."
         },
         {
+          "name": "setHTMLProperty",
+          "kind": "method",
+          "sig": "(name: string, value: string | number | boolean)",
+          "type": "void",
+          "doc": "HTML element: set a property: a :host CSS variable (\"accent\", a bare number keeps its unit) or the data-field parts (text, a picture name, true/false for data-toggle)."
+        },
+        {
+          "name": "htmlProperty",
+          "kind": "method",
+          "sig": "(name: string)",
+          "type": "string | number",
+          "doc": "HTML element: a property value now (numbers as numbers, toggles 1/0)."
+        },
+        {
           "name": "getUIPosition",
           "kind": "method",
           "sig": "()",

@@ -18,7 +18,7 @@ Conditions are the **WHEN / IF** part of an event. All conditions of an event mu
 - Most other conditions can be **inverted** (NOT) from the condition’s menu.
 :::
 
-There are **135 conditions**, grouped by category as in the condition picker.
+There are **137 conditions**, grouped by category as in the condition picker.
 
 [⚙️ System](#system) · [🔢 Variables](#variables) · [⏱️ Time](#time) · [🎬 Scene](#scene) · [🔄 Loops](#loops) · [🎮 Input](#input) · [📦 Object](#object) · [🔀 Animator](#animator) · [🎬 Timeline](#timeline) · [🌐 Language](#language) · [🏆 Services](#services) · [♨️ Steam](#steam) · [🔗 Web](#web) · [👥 Multiplayer](#multiplayer) · [🧱 Physics](#physics) · [❤️ Health](#health) · [➰ Curve](#curve) · [🖼️ UI](#ui) · [✨ Particles](#particles) · [🔊 Audio](#audio) · [🎥 Camera](#camera) · [🎚️ Graphics](#graphics)
 
@@ -283,6 +283,19 @@ Runs once when the scene ends (changing or restarting scene).
 - **Where:** Found under **System** in the picker.
 - **ID:** `scene.onEnd` (as saved in project files)
 - **Parameters:** none
+
+### Assets are loaded {/* #system-assetsloaded */}
+
+<span class="tge-ace-display">Assets ‹Name, label or folder/› are loaded</span>
+
+
+
+- **Where:** Found under **System** in the picker.
+- **ID:** `system.assetsLoaded` (as saved in project files)
+
+| Parameter | Type | Default | Notes |
+| --- | --- | --- | --- |
+| Name, label or folder/ | Text | `""` |  |
 
 ## 🔄 Loops {/* #loops */}
 
@@ -1267,6 +1280,19 @@ Runs when a physics object comes all the way out of a Water object.
 - **Where:** Pick an **object** (or a #tag) first, then this condition.
 - **ID:** `object.onLeaveWater` (as saved in project files)
 - **Parameters:** none
+
+### Character touches {/* #object-charactertouches */}
+
+<span class="tge-ace-display">‹Object› character touches ‹Side›</span>
+
+
+
+- **Where:** Pick an **object** (or a #tag) first, then this condition.
+- **ID:** `object.characterTouches` (as saved in project files)
+
+| Parameter | Type | Default | Notes |
+| --- | --- | --- | --- |
+| Side | Choice | `below` | Options: Ground (below), Wall (sides), Ceiling (above) |
 
 ### Has line of sight to {/* #object-haslineofsight */}
 

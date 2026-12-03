@@ -12307,6 +12307,46 @@
       ]
     },
     {
+      "id": "ui.setHTMLProperty",
+      "kind": "action",
+      "category": "UI",
+      "label": "Set HTML property",
+      "hint": "HTML element: a property from its Properties list (a CSS variable or a data-field)",
+      "display": "Set {object} HTML property {name} to {value}",
+      "displayNoObject": null,
+      "icon": "🌐",
+      "description": "",
+      "isTrigger": false,
+      "objectRequired": true,
+      "objectOptional": false,
+      "target": "object",
+      "loop": null,
+      "noInvert": false,
+      "isWait": false,
+      "params": [
+        {
+          "id": "name",
+          "label": "Property",
+          "type": "expression",
+          "options": null,
+          "default": "\"accent\"",
+          "optional": false,
+          "hint": null,
+          "varScope": null
+        },
+        {
+          "id": "value",
+          "label": "Value",
+          "type": "expression",
+          "options": null,
+          "default": "\"\"",
+          "optional": false,
+          "hint": null,
+          "varScope": null
+        }
+      ]
+    },
+    {
       "id": "ui.setHTMLClass",
       "kind": "action",
       "category": "UI",
