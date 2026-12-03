@@ -132,7 +132,7 @@ After building gameplay, Claude runs the game in the editor's dock to test it. I
 
 A test can run up to two minutes of game time. To check the end of a level without playing all of it, Claude can set variables when the test starts (the timer at 3 seconds, the score one coin short), and your project stays as it was.
 
-The game runs frame by frame for this, so the same test gives the same result every time.
+The game runs frame by frame for this, and saved data starts empty for each test (your own saves from **Play** stay as they were), so the same test gives the same result every time.
 
 ### Checking the whole project
 
@@ -164,7 +164,8 @@ Changes Claude makes close together (within a minute, with nothing of yours in b
 | **Pictures** | Draw pictures (icons, patterns, simple sprites and sprite sheets, textures) and redraw them in place. Claude sees each picture it draws. |
 | **2D** | Bring in the bundled 2D platformer art as ready sprites (hero, slime, coin, flag, spikes, tiles, hills), turn any picture into a sprite sheet with frames and animations, add sprite objects, and paint and read tilemaps. |
 | **Event sheets** | Read a sheet, find conditions and actions, add events anywhere in it (with sub-events, Else, OR, groups, comments, variables, functions and JavaScript blocks), change and delete them. |
-| **Scripts** | Read, write, attach and delete scripts, and look up the scripting API. |
+| **Scripts** | Read, write, attach and delete scripts, and look up the scripting API. In a long script Claude can read only some lines and change part of it by find-and-replace, without writing it all again. |
+| **Long text fields** | Read an HTML element's HTML or CSS (or any long text) in full or a few lines at a time, and change part of it by find-and-replace. |
 | **Scene and project** | The environment (sky, fog, light) and project settings, including the joystick and on-screen buttons. |
 | **Baked lighting** | Mark objects as static, set lights to Baked or Mixed, add light probe volumes, and run [Generate Lighting](../world/baked-lighting) (or clear it), with its settings. Mark occluders and occludees and bake [occlusion culling](../world/occlusion-culling). |
 | **Tests** | Save [gameplay tests](./tests) (keys and taps on a timeline, checks that must be true), run them and read which checks failed. |

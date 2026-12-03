@@ -77,6 +77,8 @@ Some checks:
 | `Lives = 3` with **Always** | The player never lost a life. |
 | `scenename() = "Level 2"` | The game moved on to Level 2. |
 
+Each test run starts with **empty saved data**: values saved with *Save value* or `game.save`, save slots, the chosen quality level and changed key bindings start empty and are thrown away when the test ends. So a test gives the same result every time, and it never changes what your game saved while you played it with **Play**. Claude's play tests work the same way.
+
 Tests are saved in your project, but they are not part of exported or published games.
 
 ## With Claude
