@@ -1351,6 +1351,13 @@
           "doc": "Does the variable exist?"
         },
         {
+          "name": "callFunction",
+          "kind": "method",
+          "sig": "(name, ...args)",
+          "type": "value",
+          "doc": "Run a function event of a running event sheet and get what it returns: game.callFunction(\"SpendCoins\", 50)"
+        },
+        {
           "name": "goToScene",
           "kind": "method",
           "sig": "(nameOrId)",

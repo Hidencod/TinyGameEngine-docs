@@ -596,6 +596,20 @@
       "insert": "unscaledDt"
     },
     {
+      "name": "today",
+      "signature": "today",
+      "description": "Today as a day number (days since 1 January 1970, on the clock of the device): one more each midnight, for daily rewards and streaks",
+      "category": "Game",
+      "insert": "today"
+    },
+    {
+      "name": "unixTime",
+      "signature": "unixTime",
+      "description": "The real date and time in seconds since 1970 (UTC), for cooldowns that last while the game is closed",
+      "category": "Game",
+      "insert": "unixTime"
+    },
+    {
       "name": "unscaledTime",
       "signature": "unscaledTime",
       "description": "Real seconds since the scene started, unchanged by Set time scale",
@@ -1015,6 +1029,8 @@
     "dt",
     "unscaledTime",
     "unscaledDt",
+    "today",
+    "unixTime",
     "fps",
     "screenWidth",
     "screenHeight",

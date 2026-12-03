@@ -1,0 +1,83 @@
+---
+title: Game UI and Progression
+description: Ready-made HUD, pause, settings, shop, victory and daily reward screens, and coins, XP, levels, unlocks and daily rewards saved on the device, from two official packages.
+---
+
+# Game UI and Progression
+
+Two official packages give a game the parts almost every game needs:
+
+- **Progression**: coins, gems, XP and levels, unlocks and buying, a 7-day daily reward and the best score. Everything is saved on the device.
+- **Game UI**: a HUD, pause menu, settings, shop, victory screen and daily reward screen, wired to Progression. Installing Game UI brings Progression with it.
+
+![The Game UI shop](/img/logic/game-ui-shop.webp)
+
+## Add them to a game
+
+1. **File → Packages…**, find **Game UI** (or **Progression**), press **Install**.
+2. Open the scene's event sheet. In its **Includes**, add **Game UI** (or **Progression**).
+3. Press Play. The HUD appears at the top. On the first day, the daily reward opens by itself.
+
+Both packages are plain event sheets and prefabs: open them, read them, change them. The screens are in the **Game UI** folder of the Files tab.
+
+## Progression
+
+The **Progression** sheet loads the saved values once when the game starts. Every change saves at once.
+
+| Global variable | Holds |
+| --- | --- |
+| `Coins`, `Gems` | The player's money. |
+| `XP`, `PlayerLevel`, `XPToNext` | XP towards the next level, the level, and the XP that level needs. |
+| `XPBase`, `XPGrowth` | XP for level 2 (100), and how much more each next level needs (1.25 = a quarter more). |
+| `Unlocked` | What was unlocked, as text: `|Hat|Sword|`. |
+| `RewardDay`, `LastRewardDate` | The last daily reward claimed (1–7) and on which day. |
+| `BestScore` | The highest score sent with `SubmitScore`. |
+
+Run its functions with **Call function**, or inside an expression as `Functions.Name(...)`:
+
+| Function | Does | Returns |
+| --- | --- | --- |
+| `AddCoins(amount)` / `AddGems(amount)` | Adds money. | |
+| `SpendCoins(amount)` / `SpendGems(amount)` | Takes the money if there is enough. | 1 if paid, 0 if not |
+| `AddXP(amount)` | Adds XP, and levels up as many times as it reaches. | The number of levels gained |
+| `Unlock(item)` / `IsUnlocked(item)` | Unlocks something by name, or checks it. | 1 or 0 |
+| `BuyItem(item, price)` | Spends the coins and unlocks the item, unless it is owned already or too dear. | 1 if bought |
+| `DailyRewardReady()` | Is today's reward waiting? | 1 or 0 |
+| `ClaimDailyReward()` | Gives today's reward: 50 coins times the day, 500 on day 7, then a new week starts. A missed day is not lost. | The coins given, 0 if already claimed today |
+| `DailyRewardAmount(day)` | The coins of a day; change it for other rewards. | |
+| `SubmitScore(score)` | Keeps the best score. | 1 for a new best |
+| `ResetProgress()` | Starts everything over. | |
+
+Example: a level-up sound. *Every tick* is not needed; check what `AddXP` returns.
+
+- **On collision with Gem** → *Set variable* `Levels` to `Functions.AddXP(25)`
+- Sub-event **Compare variable** `Levels > 0` → *Play sound* `LevelUp`
+
+The daily reward uses the expression `today`: the day number on the device's calendar (it changes at local midnight). `unixTime` is the time in seconds.
+
+## Game UI
+
+| Screen (prefab) | Opens with | Does |
+| --- | --- | --- |
+| **GameHUD** | By itself (`UIShowHUD` = 1) | Shows `Score`, the coins, the level with an XP bar, and a pause button. |
+| **PauseMenu** | `ShowPause` | Pauses the game. Resume, Settings, Restart, Quit. |
+| **SettingsMenu** | `ShowSettings` | A volume slider (master volume) and a vibration switch, both saved. Call `Vibrate` instead of *Vibrate phone* so the switch counts. |
+| **ShopMenu** | `ShowShop` | Three items with prices, bought with `BuyItem`; owned items say Owned. |
+| **VictoryScreen** | `ShowVictory(score, coins)` | Adds the coins, keeps the best score, shows **New best!**. Next level, Play again, Menu. |
+| **DailyReward** | By itself when one is waiting (`UIAutoDailyReward` = 1), or `ShowDailyReward` | The 7 days, today's outlined; Claim. |
+
+Where **Next level** and **Quit / Menu** go: set the global variables `NextScene` and `MenuScene` to scene names. Empty plays the scene again.
+
+From a script: `game.callFunction('ShowVictory', 1200, 40)`.
+
+### Change the look and the texts
+
+Each screen is an [HTML element](../world/ui#html). Select its **…View** object: the Inspector's **Properties** list its colours (accent, panel, text, coin), corner radius, width, font, how dark the game behind gets, and every text (titles, button labels, the shop's item names and prices). Change them on the prefab to change them everywhere.
+
+The shop's items are names: buying **Red Hat** unlocks `Red Hat`, so `Functions.IsUnlocked("Red Hat")` tells the game to put the hat on.
+
+## Good to know
+
+- Score is the project's global variable `Score`; set it back to 0 when a new run starts.
+- Saved values are kept per project on the device, like **Save value**. In [tests](../editor/tests), **Saved at start** sets them, for example `RewardDay` 6 to try day 7.
+- Leaderboards (best scores on Google Play, Game Center or Steam) are in [Services](../world/services); tournaments need a server of your own.

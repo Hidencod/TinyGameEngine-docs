@@ -475,6 +475,13 @@ function onCollision(other) {
 }
 ```
 
+### Call an event-sheet function
+
+```js
+// SpendCoins is a function event (the Progression package has it): 1 if paid.
+if (game.callFunction('SpendCoins', 50)) entity.setVar('hasShield', true);
+```
+
 ### Enemy follows the player
 
 ```js
