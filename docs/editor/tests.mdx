@@ -58,6 +58,10 @@ Tap **+ New test**, or **✏** on a test to change it.
 | **Scene** | Where the game starts. **★** = the start scene, through the loading screen, as a player would start it. |
 | **Seconds** | How long the test plays (game time, up to 120 s). |
 | **Inputs** | What the player does. **+ ⌨** holds a key (or an on-screen button's key) from **at** for **hold** seconds. **+ 👆** taps a UI element at **at** seconds. An input that types also has a box for its text, with **↵** at the end to press Enter. Recording makes these inputs, and so can Claude. |
+| **Screen** | The screen size the game plays at: **Panel** (the game panel's own size), phone portrait (360×800), phone landscape (800×360), tablet portrait (768×1024), tablet landscape (1024×768), desktop (1920×1080) or **Custom…**. Save the same test at two sizes to check your UI fits both. |
+| **Inputs** (swipe) | **+ 👉** swipes across the middle of the screen at **at** seconds: left, right, up or down, **px** long, over **hold** seconds. |
+| **Saved at start** | Values already saved on the device when the game starts, as *Save value* or `game.save` would have written them: `Level` = 20 to test a late level, `Coins` = 0 for an empty wallet, `RewardDay` = 7 for the last day of a daily reward. *Load value* finds them. A value can be a number, text, true / false, or JSON such as `{"coins": 0}`. |
+| **Limits** | Performance limits. Going over one fails the test (see below). |
 | **Set** | Variables set after the first frame (after *On start of scene*), to start in a certain state: `TimeLeft` = 2 to test the end of the timer, `Lives` = 1 to test game over. Global, scene and static event variables all work. |
 | **Checks** | Expressions that must be true, in the same form as event expressions. |
 
@@ -77,7 +81,26 @@ Some checks:
 | `Lives = 3` with **Always** | The player never lost a life. |
 | `scenename() = "Level 2"` | The game moved on to Level 2. |
 
-Each test run starts with **empty saved data**: values saved with *Save value* or `game.save`, save slots, the chosen quality level and changed key bindings start empty and are thrown away when the test ends. So a test gives the same result every time, and it never changes what your game saved while you played it with **Play**. Claude's play tests work the same way.
+### Performance limits {/* #limits */}
+
+A test with limits measures the game while it plays, and its result shows the figures:
+
+| Limit | Checked against |
+| --- | --- |
+| **Frame ms (95%)** | The frame time that 95 of 100 drawn frames stay under, in milliseconds. |
+| **Draw calls** | The most draw calls in one frame (shadows and screen effects included). |
+| **Triangles** | The most triangles drawn in one frame. |
+| **Objects** | The most objects in the scene at once. |
+| **Script MB** | Script memory (Chrome and Edge only; other browsers skip it). |
+| **GPU MB** | Pictures and meshes on the graphics card when the test ends. |
+
+:::note[Frame time is your computer's]
+Tests run frame by frame on the computer running the editor, so frame time says little about a phone. Draw calls, triangles, objects and memory are the same on every device, so set limits on those for phones and check real frame rates with the [Profiler](./profiler).
+:::
+
+The first tenth of the drawn frames is left out, because pictures and shaders load there.
+
+Each test run starts with **empty saved data** (but for **Saved at start**): values saved with *Save value* or `game.save`, save slots, the chosen quality level and changed key bindings start empty and are thrown away when the test ends. So a test gives the same result every time, and it never changes what your game saved while you played it with **Play**. Claude's play tests work the same way.
 
 Tests are saved in your project, but they are not part of exported or published games.
 
@@ -87,6 +110,10 @@ Through the [Claude link](./claude-link), Claude can save tests, run them and re
 
 - *Save tests for the coins, the timer and the Play button.*
 - *Run the tests and fix whatever fails.*
+- *Test the shop with 0 coins and with 500 coins saved, on a phone in portrait.*
+- *Check the level stays under 150 draw calls.*
+
+Claude's own play tests take the same **screen**, **saves**, **swipe** and **limits** options.
 
 ## From the command line
 

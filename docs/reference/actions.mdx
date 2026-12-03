@@ -16,7 +16,7 @@ Actions are the **DO** part of an event. They run from top to bottom when the ev
 Number and text fields accept expressions, e.g. `Score + 1`, `"Score: " + Score`, `Player.x`, `random(1, 6)`. See [Expressions](./expressions).
 :::
 
-There are **244 actions**, grouped by category as in the action picker.
+There are **245 actions**, grouped by category as in the action picker.
 
 [⚙️ System](#system) · [🔢 Variables](#variables) · [ƒ Functions](#functions) · [⏱️ Time](#time) · [🎬 Scene](#scene) · [🔄 Loops](#loops) · [🎮 Input](#input) · [📦 Object](#object) · [🔀 Animator](#animator) · [🎬 Timeline](#timeline) · [🌐 Language](#language) · [🏆 Services](#services) · [♨️ Steam](#steam) · [🔗 Web](#web) · [👥 Multiplayer](#multiplayer) · [🧱 Physics](#physics) · [❤️ Health](#health) · [➰ Curve](#curve) · [🔤 Text](#text) · [🖼️ UI](#ui) · [🧩 Behaviors](#behaviors) · [✨ Particles](#particles) · [☄️ Effects](#effects) · [🔊 Audio](#audio) · [🎥 Camera](#camera) · [🎚️ Graphics](#graphics)
 
@@ -462,7 +462,7 @@ Run a function from one of the object's code scripts. In the script, write "expo
 
 <span class="tge-ace-display">Wait ‹Seconds› seconds</span> <span class="tge-pill">⏸ Waits</span>
 
-Pause the rest of this event (next actions and sub-events) for a while.
+Pause the rest of this event (next actions and sub-events) for a while. Clock: game time follows Set time scale; real time keeps counting in slow motion and at time scale 0 (a pause menu).
 
 - **Where:** Found under **System** in the picker.
 - **ID:** `system.wait` (as saved in project files)
@@ -470,6 +470,7 @@ Pause the rest of this event (next actions and sub-events) for a while.
 | Parameter | Type | Default | Notes |
 | --- | --- | --- | --- |
 | Seconds | Number (expression) | `1` |  |
+| Clock | Choice | `game` | Options: game time, real time |
 
 ### Wait for previous actions {/* #system-waitprevious */}
 
@@ -511,7 +512,7 @@ Pause the rest of this event (next actions and sub-events) until the expression 
 
 <span class="tge-ace-display">Start timer ‹Timer name› for ‹Seconds› s (repeat: ‹Repeat›)</span>
 
-Start a countdown. Use "On timer finished" to react when it ends.
+Start a countdown. Use "On timer finished" to react when it ends. Clock: real time keeps it counting in slow motion and at time scale 0.
 
 - **Where:** Found under **System** in the picker.
 - **ID:** `time.startTimer` (as saved in project files)
@@ -521,6 +522,7 @@ Start a countdown. Use "On timer finished" to react when it ends.
 | Timer name | Text | `timer` |  |
 | Seconds | Number (expression) | `3` |  |
 | Repeat | Yes / No (expression) | `false` |  |
+| Clock | Choice | `game` | Options: game time, real time |
 
 ### Stop timer {/* #time-stoptimer */}
 
@@ -534,6 +536,19 @@ Cancel a running timer.
 | Parameter | Type | Default | Notes |
 | --- | --- | --- | --- |
 | Timer name | Text | `timer` |  |
+
+### Set unscaled time {/* #object-setunscaledtime */}
+
+<span class="tge-ace-display">Set ‹Object› unscaled time ‹Clock›</span>
+
+Keep the object at normal speed in slow motion: its behaviors, scripts, tweens, animations and the timers it owns go by real time. Physics still follows the time scale. Same as its Unscaled time switch.
+
+- **Where:** Pick an **object** (or a #tag) first, then this action.
+- **ID:** `object.setUnscaledTime` (as saved in project files)
+
+| Parameter | Type | Default | Notes |
+| --- | --- | --- | --- |
+| Clock | Choice | `on` | Options: on (real time), off (game time) |
 
 ## 🎬 Scene {/* #scene */}
 

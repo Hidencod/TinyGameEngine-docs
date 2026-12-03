@@ -589,6 +589,20 @@
       "insert": "dt"
     },
     {
+      "name": "unscaledDt",
+      "signature": "unscaledDt",
+      "description": "Seconds since the last frame in real time: unchanged by Set time scale (menus and effects that keep moving in slow motion)",
+      "category": "Game",
+      "insert": "unscaledDt"
+    },
+    {
+      "name": "unscaledTime",
+      "signature": "unscaledTime",
+      "description": "Real seconds since the scene started, unchanged by Set time scale",
+      "category": "Game",
+      "insert": "unscaledTime"
+    },
+    {
       "name": "fps",
       "signature": "fps",
       "description": "Frames per second",
@@ -785,6 +799,48 @@
       "insert": "lookX"
     },
     {
+      "name": "swipeLength",
+      "signature": "swipeLength",
+      "description": "The latest swipe: how far the finger went (screen pixels)",
+      "category": "Input",
+      "insert": "swipeLength"
+    },
+    {
+      "name": "swipeSpeed",
+      "signature": "swipeSpeed",
+      "description": "The latest swipe: how fast (pixels per second), e.g. the strength of a throw",
+      "category": "Input",
+      "insert": "swipeSpeed"
+    },
+    {
+      "name": "swipeAngle",
+      "signature": "swipeAngle",
+      "description": "The latest swipe: its direction in degrees (0 = right, 90 = up, 180 = left, 270 = down)",
+      "category": "Input",
+      "insert": "swipeAngle"
+    },
+    {
+      "name": "swipeDuration",
+      "signature": "swipeDuration",
+      "description": "The latest swipe: seconds from touch to release",
+      "category": "Input",
+      "insert": "swipeDuration"
+    },
+    {
+      "name": "swipeX",
+      "signature": "swipeX",
+      "description": "The latest swipe: how far right it went (pixels, left is negative)",
+      "category": "Input",
+      "insert": "swipeX"
+    },
+    {
+      "name": "swipeY",
+      "signature": "swipeY",
+      "description": "The latest swipe: how far up it went (pixels, down is negative)",
+      "category": "Input",
+      "insert": "swipeY"
+    },
+    {
       "name": "lookY",
       "signature": "lookY",
       "description": "Mouse / right stick / drag tilt this frame, in degrees (up = positive)",
@@ -957,6 +1013,8 @@
   "builtins": [
     "time",
     "dt",
+    "unscaledTime",
+    "unscaledDt",
     "fps",
     "screenWidth",
     "screenHeight",
@@ -967,6 +1025,12 @@
     "joystickY",
     "lookX",
     "lookY",
+    "swipeLength",
+    "swipeSpeed",
+    "swipeAngle",
+    "swipeDuration",
+    "swipeX",
+    "swipeY",
     "touchWorldX",
     "touchWorldY",
     "touchWorldZ",

@@ -61,6 +61,8 @@ If you mistype a name, the game keeps running: it shows a friendly message once 
 | `tablecount("Item")` | How many rows a data table has |
 | `time` | Seconds since the scene started |
 | `dt` | Seconds since the last frame (multiply speeds by dt) |
+| `unscaledDt` | Seconds since the last frame in real time: unchanged by Set time scale (menus and effects that keep moving in slow motion) |
+| `unscaledTime` | Real seconds since the scene started, unchanged by Set time scale |
 | `fps` | Frames per second |
 | `loadingProgress` | On a loading screen: how far it got, 0 to 1 (for a loading bar). It is 1 exactly when the game is ready to leave the screen |
 | `loopIndex` | Current number of the innermost loop (Repeat, For, For each, While) |
@@ -177,6 +179,12 @@ If you mistype a name, the game keeps running: it shows a friendly message once 
 | `joystickX` | Joystick left/right (-1 to 1) |
 | `joystickY` | Joystick down/up (-1 to 1) |
 | `lookX` | Mouse / right stick / drag turn this frame, in degrees (right = positive) |
+| `swipeLength` | The latest swipe: how far the finger went (screen pixels) |
+| `swipeSpeed` | The latest swipe: how fast (pixels per second), e.g. the strength of a throw |
+| `swipeAngle` | The latest swipe: its direction in degrees (0 = right, 90 = up, 180 = left, 270 = down) |
+| `swipeDuration` | The latest swipe: seconds from touch to release |
+| `swipeX` | The latest swipe: how far right it went (pixels, left is negative) |
+| `swipeY` | The latest swipe: how far up it went (pixels, down is negative) |
 | `lookY` | Mouse / right stick / drag tilt this frame, in degrees (up = positive) |
 
 ### Raycast
@@ -256,7 +264,7 @@ Inside an action on an object type, `Coin.x` means *the coin being processed*. W
 
 ## Built-in values
 
-`time` · `dt` · `fps` · `screenWidth` · `screenHeight` · `touchX` · `touchY` · `touching` · `joystickX` · `joystickY` · `lookX` · `lookY` · `touchWorldX` · `touchWorldY` · `touchWorldZ` · `loopIndex` · `timeScale` · `loadingProgress` · `hitX` · `hitY` · `hitZ` · `hitNormalX` · `hitNormalY` · `hitNormalZ` · `hitSpeed` · `hitImpulse` · `rayHitX` · `rayHitY` · `rayHitZ` · `rayNormalX` · `rayNormalY` · `rayNormalZ` · `rayDistance`
+`time` · `dt` · `unscaledTime` · `unscaledDt` · `fps` · `screenWidth` · `screenHeight` · `touchX` · `touchY` · `touching` · `joystickX` · `joystickY` · `lookX` · `lookY` · `swipeLength` · `swipeSpeed` · `swipeAngle` · `swipeDuration` · `swipeX` · `swipeY` · `touchWorldX` · `touchWorldY` · `touchWorldZ` · `loopIndex` · `timeScale` · `loadingProgress` · `hitX` · `hitY` · `hitZ` · `hitNormalX` · `hitNormalY` · `hitNormalZ` · `hitSpeed` · `hitImpulse` · `rayHitX` · `rayHitY` · `rayHitZ` · `rayNormalX` · `rayNormalY` · `rayNormalZ` · `rayDistance`
 
 ## Compare operators
 

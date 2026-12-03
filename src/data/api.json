@@ -30,6 +30,12 @@
           "doc": "The layer the object is on (\"Default\" unless changed; Project settings → Layers). Writable: entity.layer = \"Water\". Cameras can leave layers out (Draw switches); game.raycast takes layers."
         },
         {
+          "name": "unscaledTime",
+          "kind": "property",
+          "type": "boolean",
+          "doc": "True: the object keeps normal speed in slow motion. Its behaviors, update(dt) / lateUpdate(dt), tweens, animations and the timers it owns go by real time; physics does not. Also the \"Unscaled time\" switch in the inspector."
+        },
+        {
           "name": "persist",
           "kind": "property",
           "type": "boolean",
@@ -1165,6 +1171,18 @@
           "doc": "Last frame time in seconds."
         },
         {
+          "name": "unscaledDt",
+          "kind": "property",
+          "type": "number",
+          "doc": "Last frame time in real seconds: timeScale does not change it (0 while paused). For what keeps moving in slow motion."
+        },
+        {
+          "name": "unscaledTime",
+          "kind": "property",
+          "type": "number",
+          "doc": "Real seconds since the scene started, whatever timeScale is."
+        },
+        {
           "name": "timeScale",
           "kind": "property",
           "type": "number",
@@ -1457,7 +1475,7 @@
           "kind": "method",
           "sig": "(name)",
           "type": "Timeline",
-          "doc": "A cutscene made in Files → Timeline: game.timeline(\"Intro\").play(). Also pause(), stop(), skip() (the signals still to come fire), seek(seconds), time, duration, isPlaying, finished, speed, loop. game.on(\"timelineSignal\", e => …) hears its signals (e.signal), \"timelineFinished\" its end."
+          "doc": "A cutscene made in Files → Timeline: game.timeline(\"Intro\").play(). Also pause(), stop(), skip() (the signals still to come fire), seek(seconds), time, duration, isPlaying, finished, speed, loop, unscaledTime (plays on in real time in slow motion). game.on(\"timelineSignal\", e => …) hears its signals (e.signal), \"timelineFinished\" its end."
         },
         {
           "name": "windAt",
@@ -1769,6 +1787,12 @@
           "kind": "property",
           "type": "\"left\"|\"right\"|\"up\"|\"down\"|null",
           "doc": "Swipe direction this frame."
+        },
+        {
+          "name": "lastSwipe",
+          "kind": "property",
+          "type": "{direction,length,speed,angle,duration,startX,startY,endX,endY}|null",
+          "doc": "The latest swipe, kept until the next: length in px, speed in px/s, angle in degrees (0 right, 90 up), duration in seconds, and its screen points. E.g. if (input.swipe) throwBall(input.lastSwipe.speed, input.lastSwipe.angle)."
         },
         {
           "name": "tappedEntity",

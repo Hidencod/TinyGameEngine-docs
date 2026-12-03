@@ -1140,10 +1140,10 @@
       "category": "Time",
       "label": "Wait",
       "hint": "Pause this event",
-      "display": "Wait {seconds} seconds",
+      "display": "Wait {seconds} seconds{?clock}",
       "displayNoObject": null,
       "icon": "⌛",
-      "description": "Pause the rest of this event (next actions and sub-events) for a while.",
+      "description": "Pause the rest of this event (next actions and sub-events) for a while. Clock: game time follows Set time scale; real time keeps counting in slow motion and at time scale 0 (a pause menu).",
       "isTrigger": false,
       "objectRequired": false,
       "objectOptional": false,
@@ -1158,6 +1158,25 @@
           "type": "number",
           "options": null,
           "default": "1",
+          "optional": false,
+          "hint": null,
+          "varScope": null
+        },
+        {
+          "id": "clock",
+          "label": "Clock",
+          "type": "choice",
+          "options": [
+            {
+              "value": "game",
+              "label": "game time"
+            },
+            {
+              "value": "real",
+              "label": "real time"
+            }
+          ],
+          "default": "game",
           "optional": false,
           "hint": null,
           "varScope": null
@@ -2667,10 +2686,10 @@
       "category": "Time",
       "label": "Start timer",
       "hint": "Start a countdown",
-      "display": "Start timer {name} for {seconds} s (repeat: {repeat})",
+      "display": "Start timer {name} for {seconds} s (repeat: {repeat}){?clock}",
       "displayNoObject": null,
       "icon": "⏰",
-      "description": "Start a countdown. Use \"On timer finished\" to react when it ends.",
+      "description": "Start a countdown. Use \"On timer finished\" to react when it ends. Clock: real time keeps it counting in slow motion and at time scale 0.",
       "isTrigger": false,
       "objectRequired": false,
       "objectOptional": false,
@@ -2705,6 +2724,25 @@
           "type": "boolean",
           "options": null,
           "default": "false",
+          "optional": false,
+          "hint": null,
+          "varScope": null
+        },
+        {
+          "id": "clock",
+          "label": "Clock",
+          "type": "choice",
+          "options": [
+            {
+              "value": "game",
+              "label": "game time"
+            },
+            {
+              "value": "real",
+              "label": "real time"
+            }
+          ],
+          "default": "game",
           "optional": false,
           "hint": null,
           "varScope": null
@@ -2874,11 +2912,11 @@
       "kind": "condition",
       "category": "Input",
       "label": "On swipe",
-      "hint": "Swipe a direction",
-      "display": "On swipe {direction}",
+      "hint": "Swipe a direction (swipeLength, swipeSpeed, swipeAngle, swipeDuration tell more)",
+      "display": "On swipe {direction}{?minLength}{?minSpeed}",
       "displayNoObject": null,
       "icon": "👉",
-      "description": "True when the player swipes in a direction.",
+      "description": "True when the player swipes in a direction. At least (px) and At least (px/s) leave out short or slow swipes. swipeLength, swipeSpeed, swipeAngle and swipeDuration tell how the swipe was made, e.g. the strength and direction of a throw.",
       "isTrigger": true,
       "objectRequired": false,
       "objectOptional": false,
@@ -2915,6 +2953,26 @@
           ],
           "default": "any",
           "optional": false,
+          "hint": null,
+          "varScope": null
+        },
+        {
+          "id": "minLength",
+          "label": "At least (px)",
+          "type": "number",
+          "options": null,
+          "default": "0",
+          "optional": true,
+          "hint": null,
+          "varScope": null
+        },
+        {
+          "id": "minSpeed",
+          "label": "At least (px/s)",
+          "type": "number",
+          "options": null,
+          "default": "0",
+          "optional": true,
           "hint": null,
           "varScope": null
         }
@@ -9025,6 +9083,64 @@
           "varScope": null
         }
       ]
+    },
+    {
+      "id": "object.setUnscaledTime",
+      "kind": "action",
+      "category": "Time",
+      "label": "Set unscaled time",
+      "hint": "Keep it at normal speed in slow motion (behaviors, scripts, tweens, animations, its timers)",
+      "display": "Set {object} unscaled time {state}",
+      "displayNoObject": null,
+      "icon": "⏱️",
+      "description": "Keep the object at normal speed in slow motion: its behaviors, scripts, tweens, animations and the timers it owns go by real time. Physics still follows the time scale. Same as its Unscaled time switch.",
+      "isTrigger": false,
+      "objectRequired": true,
+      "objectOptional": false,
+      "target": "object",
+      "loop": null,
+      "noInvert": false,
+      "isWait": false,
+      "params": [
+        {
+          "id": "state",
+          "label": "Clock",
+          "type": "choice",
+          "options": [
+            {
+              "value": "on",
+              "label": "on (real time)"
+            },
+            {
+              "value": "off",
+              "label": "off (game time)"
+            }
+          ],
+          "default": "on",
+          "optional": false,
+          "hint": null,
+          "varScope": null
+        }
+      ]
+    },
+    {
+      "id": "object.isUnscaledTime",
+      "kind": "condition",
+      "category": "Time",
+      "label": "Is unscaled time",
+      "hint": "Goes by real time in slow motion",
+      "display": "{object} is on unscaled time",
+      "displayNoObject": null,
+      "icon": "⏱️",
+      "description": "True when the object goes by real time (its Unscaled time switch is on).",
+      "isTrigger": false,
+      "objectRequired": true,
+      "objectOptional": false,
+      "target": "object",
+      "loop": null,
+      "noInvert": false,
+      "isWait": false,
+      "params": []
     },
     {
       "id": "object.setLayer",

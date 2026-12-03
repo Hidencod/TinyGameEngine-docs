@@ -64,6 +64,7 @@ The entity the script is attached to (also `other` in collisions, and results of
 | `name` | `string` | Object type name (clones share it), e.g. "Coin". |
 | `tags` | `Set` | Tags of this entity (read-only set). Use hasTag/addTag. |
 | `layer` | `string` | The layer the object is on ("Default" unless changed; Project settings → Layers). Writable: entity.layer = "Water". Cameras can leave layers out (Draw switches); game.raycast takes layers. |
+| `unscaledTime` | `boolean` | True: the object keeps normal speed in slow motion. Its behaviors, update(dt) / lateUpdate(dt), tweens, animations and the timers it owns go by real time; physics does not. Also the "Unscaled time" switch in the inspector. |
 | `persist` | `boolean` | True: the object stays when the game goes to another scene (with its children, position and variables) instead of being made again. An object of the same name in the next scene that also has persist on is replaced by it, never doubled. Also the "Keep across scenes" switch in the inspector. |
 | `destroyed` | `boolean` | True once the entity has been destroyed. |
 | `drawsLayer(layer)` | `boolean` | A camera: true while it draws objects on this layer (its Draw &lt;layer&gt; switch). False on an object without a camera. |
@@ -236,6 +237,8 @@ The running game.
 | `scene` | `SceneData` | Current scene data (read-only). |
 | `time` | `number` | Seconds since the scene started. |
 | `dt` | `number` | Last frame time in seconds. |
+| `unscaledDt` | `number` | Last frame time in real seconds: timeScale does not change it (0 while paused). For what keeps moving in slow motion. |
+| `unscaledTime` | `number` | Real seconds since the scene started, whatever timeScale is. |
 | `timeScale` | `number` | Game speed: 1 normal, 0.5 slow motion. |
 | `paused` | `boolean` | Is the game paused? |
 | `loadingProgress` | `number` | On a loading screen: how far it got, 0 … 1 (assets loaded and time held, whichever is further behind). Draw a loading bar with it; the game moves on when it reaches 1. |
@@ -279,7 +282,7 @@ The running game.
 | `services` | `ServicesAPI` | Achievements, leaderboards, ads and purchases from Files → Services: game.services.unlockAchievement("first"), .submitScore("score", 12), .showRewarded(), .buy("noAds"), .owns("noAds"). Set game.services.provider = &#123; showRewarded: () =&gt; …, buy: p =&gt; … &#125; to handle any of them yourself (your own ad network or store); the results come back as game.on("adFinished" / "purchaseFinished" / "achievementUnlocked", …). |
 | `http` | `HttpAPI` | Web requests: const r = await game.http.get("https://…"); r.ok, r.status, r.json, r.text. Also .post(url, body) (an object is sent as JSON) and .request(url, &#123; method, headers, body, timeout, name &#125;). It never throws: a failure is r.ok === false with r.error. https only (Project settings → Web requests → Allow HTTP for plain http); a game played from the gallery may only contact the domains listed there. Replies also come as game.on("webResponse" / "webError", …). |
 | `net` | `NetAPI` | Rooms for realtime multiplayer: const r = await game.net.create(); r.code is the room code to share; a friend does await game.net.join(code). Then game.net.send("move", &#123; x: 1 &#125;) reaches the others, and game.on("netMessage", m =&gt; m.name, m.data, m.from.name) receives. game.net.players, .me, .host, .isHost, .code. Also "netPlayerJoined" / "netPlayerLeft" / "netClosed". A dropped connection gets back into the same seat by itself ("netReconnecting", then "netReconnected"; "netClosed" if it cannot). The room only relays messages (it never runs your game): each player moves their own objects and sends where they are; the host decides shared things like the score. Up to 8 players, 30 messages a second each, about 2000 characters a message. game.net.spawn("Car", &#123; x, y, z &#125;) makes a prefab that every player sees: you drive it, the others see a copy that glides along (give prefabs and placed objects a Net Sync component to choose what is sent). game.net.setShared("round", 3) / addShared("score", 1) / getShared("round") are values the whole room shares and remembers (a late joiner gets them; game.on("netShared", e =&gt; e.name, e.value) fires on each change, and once per value when you join). game.net.quickMatch() joins the fullest open room or makes a public one; game.net.listRooms() lists the open ones; create(&#123; public: true, title &#125;) lists yours. entity.claim() takes control of a synced object. entity.isMine says whether this player drives an object (a placed object belongs to the host); only run input on objects that are yours. |
-| `timeline(name)` | `Timeline` | A cutscene made in Files → Timeline: game.timeline("Intro").play(). Also pause(), stop(), skip() (the signals still to come fire), seek(seconds), time, duration, isPlaying, finished, speed, loop. game.on("timelineSignal", e =&gt; …) hears its signals (e.signal), "timelineFinished" its end. |
+| `timeline(name)` | `Timeline` | A cutscene made in Files → Timeline: game.timeline("Intro").play(). Also pause(), stop(), skip() (the signals still to come fire), seek(seconds), time, duration, isPlaying, finished, speed, loop, unscaledTime (plays on in real time in slow motion). game.on("timelineSignal", e =&gt; …) hears its signals (e.signal), "timelineFinished" its end. |
 | `windAt(x, y, z)` | `{x,y,z}` | The wind of every Wind Zone at a world point (m/s², pulses and gusts included): make a flag, sail or tree sway with it. |
 | `renderTexture(name)` | `RenderTexture` | A render texture made in Files (what a camera with it as Target Texture draws): game.renderTexture("Monitor").paused = true freezes the picture, false starts it again; refresh() draws one more picture even while paused; name, width, height. |
 | `getCamera()` | `entity\|null` | The active camera entity. |
@@ -333,6 +336,7 @@ Touch controls and keyboard.
 | `pointer` | `{x,y,down}` | Finger / mouse position in pixels. |
 | `tapped` | `boolean` | A tap happened this frame. |
 | `swipe` | `"left"\|"right"\|"up"\|"down"\|null` | Swipe direction this frame. |
+| `lastSwipe` | `{direction,length,speed,angle,duration,startX,startY,endX,endY}\|null` | The latest swipe, kept until the next: length in px, speed in px/s, angle in degrees (0 right, 90 up), duration in seconds, and its screen points. E.g. if (input.swipe) throwBall(input.lastSwipe.speed, input.lastSwipe.angle). |
 | `tappedEntity` | `entity\|null` | Entity under the finger when tapped this frame. |
 
 ## `audio` — audio {/* #audio */}

@@ -72,6 +72,32 @@ Example — spawn 10 coins in a row: *On start of scene* + *Repeat 10* → *Crea
 | **Pause game** / **Resume game** | Stop and restart the game world (UI keeps working). |
 | **Trigger once while true** | Run the event only on the first frame its other conditions become true. |
 
+### Slow motion with exceptions {/* #unscaled-time */}
+
+*Set time scale* slows down (or freezes) the whole game. Some things should keep their normal speed: a pause menu's animations, the hero in bullet time, a countdown on screen. Like Unity's unscaled time:
+
+| Tool | Use |
+| --- | --- |
+| **Unscaled time** switch (Inspector, under the object's name) or **Set unscaled time** | The object's behaviors, scripts (`update(dt)`), tweens, animations, sprite animations and the timers it owns go by real time. A Playable Director on it plays its timeline in real time. Physics still follows the time scale. |
+| **Start timer** / **Wait** with Clock **real time** | Keep counting in slow motion and at time scale 0. |
+| `unscaledDt` / `unscaledTime` | The frame time and the time since the scene started in real seconds, whatever the time scale is. Particles have their own *Delta time: Unscaled* setting. |
+
+Example — bullet time: *On key pressed Shift* → *Set time scale 0.2*. The Player has **Unscaled time** on, so it moves at full speed while enemies and bullets crawl.
+
+## Swipes {/* #swipes */}
+
+⚡ **On swipe** fires when the player swipes left, right, up or down (with a finger or the mouse). **At least (px)** and **At least (px/s)** leave out short or slow swipes. In that event, and until the next swipe, these tell how it was made:
+
+| Expression | Value |
+| --- | --- |
+| `swipeLength` | How far the finger went, in screen pixels. |
+| `swipeSpeed` | Pixels per second: how hard it was flicked. |
+| `swipeAngle` | Its direction in degrees: 0 right, 90 up, 180 left, 270 down. |
+| `swipeDuration` | Seconds from touch to release. |
+| `swipeX` / `swipeY` | How far right / up it went (left and down are negative). |
+
+Example — throw a ball with a flick: *On swipe up, at least 600 px/s* → *Apply impulse to Ball: x = swipeX / 100, y = swipeSpeed / 300*. Scripts read the same from `input.lastSwipe`.
+
 ## Include other sheets {/* #include-sheets */}
 
 A sheet can **include** other sheets: their events run first, as if they were at the top. Use it for logic shared by all levels (pause menu, HUD, sounds). Sheet menu → **Include other sheets…**.
