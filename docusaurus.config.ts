@@ -76,6 +76,7 @@ const config: Config = {
         {type: 'docSidebar', sidebarId: 'guide', position: 'left', label: 'Guide'},
         {type: 'docSidebar', sidebarId: 'reference', position: 'left', label: 'Reference'},
         {to: '/docs/templates', label: 'Templates', position: 'left'},
+        {to: '/docs/releases', label: 'Releases', position: 'right'},
         {to: '/docs/help/faq', label: 'Help', position: 'right'},
       ],
     },

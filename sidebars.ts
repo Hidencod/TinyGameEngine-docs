@@ -36,6 +36,7 @@ const sidebars: SidebarsConfig = {
       type: 'category', label: 'Help',
       items: ['help/performance', 'help/troubleshooting', 'help/faq', 'help/feedback'],
     },
+    'releases',
   ],
   reference: [
     'reference/index',
