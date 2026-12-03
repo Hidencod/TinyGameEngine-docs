@@ -1,4 +1,6 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+// Written by tools/gen-releases.mjs (npm run docs:releases): Coming next (beta), one page per version, Earlier.
+import releasePages from './src/data/releases-sidebar.json';
 
 const sidebars: SidebarsConfig = {
   guide: [
@@ -36,7 +38,10 @@ const sidebars: SidebarsConfig = {
       type: 'category', label: 'Help',
       items: ['help/performance', 'help/troubleshooting', 'help/faq', 'help/feedback'],
     },
-    'releases',
+    {
+      type: 'category', label: 'Releases', link: {type: 'doc', id: 'releases/index'},
+      items: releasePages,
+    },
   ],
   reference: [
     'reference/index',
