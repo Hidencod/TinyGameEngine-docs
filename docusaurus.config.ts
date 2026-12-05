@@ -78,6 +78,7 @@ const config: Config = {
         {to: '/docs/templates', label: 'Templates', position: 'left'},
         {to: '/docs/releases', label: 'Releases', position: 'right'},
         {to: '/docs/help/faq', label: 'Help', position: 'right'},
+        {href: 'https://discord.gg/hdjRs3uhYJ', label: 'Discord', position: 'right'},
       ],
     },
     footer: {
@@ -97,6 +98,14 @@ const config: Config = {
             {label: 'Conditions', to: '/docs/reference/conditions'},
             {label: 'Actions', to: '/docs/reference/actions'},
             {label: 'Scripting API', to: '/docs/reference/scripting-api'},
+          ],
+        },
+        {
+          title: 'Community',
+          items: [
+            {label: 'Discord', href: 'https://discord.gg/hdjRs3uhYJ'},
+            {label: 'Showcase', to: '/docs/showcase/street-racer'},
+            {label: 'Help & feedback', to: '/docs/help/feedback'},
           ],
         },
         {
