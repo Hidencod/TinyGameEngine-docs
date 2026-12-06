@@ -187,7 +187,7 @@ With **Rich text** on (it is for new texts), tags in the text style parts of it,
 | `<br>` | A new line. |
 | `<prompt=jump>` | A control button's key or gamepad button for the device in use ([Button prompts](../editor/scene-tab#gamepads)). |
 
-`Score: <color=#ffd54f><b>120</b></color>`. Any other tag shows as written, so a name a player typed can't break the label, and Input fields never use rich text. An event's text works the same: **Set label** to `"Coins: <b>" + Coins + "</b>"`.
+`Score: <color=#ffd54f><b>120</b></color>`. Any other tag shows as written, so a name a player typed can't break the label, and Input fields never use rich text. An event's text works the same: **Set text** to `"Coins: <b>" + Coins + "</b>"`.
 
 ## Buttons {/* #buttons */}
 
@@ -237,7 +237,7 @@ A **Toggle** is something that is on or off: a checkbox (*Music*, *Subtitles*, *
 | **Is on** | It is on right now. |
 | **Set toggle** (action) | Turns it **on**, **off**, or **switch**es it, as a tap would (its group follows). |
 
-`Music.value` is 1 while on and 0 while off. **Set label** changes the text of its Label.
+`Music.value` is 1 while on and 0 while off. **Set text** changes the text of its Label.
 
 In scripts: `entity.isToggleOn()`, `entity.setToggleOn(true)`, and the hook `onValueChanged(value)`, which gets `true` or `false`:
 
@@ -297,7 +297,7 @@ function onValueChanged(index) {
 
 An **Input field** is a box the player types in, like Unity's Input Field. **＋ Add → UI → Input field** makes a white box with a grey *Enter text...* placeholder. Click or tap it and type: the caret, selecting, copy and paste and a phone's keyboard all work as in any text box, and while the player types, keys don't reach the game (typing a **W** doesn't walk).
 
-What the player typed is the element's **Text**: `NameBox.text` (or `NameBox.value`) in events, `getText()` in scripts (`getUIValue()` gives it as a number, for a number field). **Set label** (`setText()`) changes it. Its look is the Text settings: font, size, color, align.
+What the player typed is the element's **Text**: `NameBox.text` (or `NameBox.value`) in events, `getText()` in scripts (`getUIValue()` gives it as a number, for a number field). **Set text** (`setText()`) changes it. Its look is the Text settings: font, size, color, align.
 
 | Field (Typing card) | What it does |
 | --- | --- |
@@ -604,7 +604,7 @@ Screens that start hidden are still shown in the editor when you select them or 
 ## UI in events and expressions
 
 - Conditions: **On clicked** ⚡, **Is held down**, **Is selected**, **On submitted** ⚡, **On typing finished** ⚡, **Is being typed in**, **Is on**, **Compare slider value**, **On value changed** ⚡.
-- Actions: **Show**, **Hide**, **Show / hide**, **Set label**, **Set position**, **Set size**, **Set anchors**, **Set pivot**, **Move to element**, **Put inside**, **Set slider value**, **Add to slider value**, **Set slider maximum / minimum**, **Enable / disable**, **Select**, **Set toggle**, **Set selected option**, **Add option**, **Clear options**, **Start typing**, **Set image**, **Set font**, **Set background color**, **Set text color**, **Set bar color**.
+- Actions: **Show**, **Hide**, **Show / hide**, **Set text**, **Set position**, **Set size**, **Set anchors**, **Set pivot**, **Move to element**, **Put inside**, **Set slider value**, **Add to slider value**, **Set slider maximum / minimum**, **Enable / disable**, **Select**, **Set toggle**, **Set selected option**, **Add option**, **Clear options**, **Start typing**, **Set image**, **Set font**, **Set background color**, **Set text color**, **Set bar color**.
   - **Move to element** puts the object's pivot on the middle of another element, plus an offset: a tooltip next to the slot you pressed, a marker on a map icon. It works from where both are drawn, so any anchors and scaling are fine.
   - **Put inside** moves an element into another (a slot into a panel, an item into a list). **Attach to** and **Detach** also work on UI elements.
 - Expressions: `HealthBar.value`, `HealthBar.min`, `HealthBar.max`, `PlayButton.pressed`, `ScoreText.text`.
