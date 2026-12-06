@@ -1,6 +1,7 @@
 import type {CSSProperties, ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
 
@@ -53,9 +54,30 @@ const LEARN = [
 
 const delay = (n: number): CSSProperties => ({['--i' as string]: n});
 
+const DESCRIPTION = 'A free game engine and editor for 3D and 2D games that runs in your browser and on your phone, with physics, event sheets, TypeScript scripting and export to the web, Android and Windows.';
+
+/** What search engines read about the engine (schema.org SoftwareApplication); the prices are the engine page's. */
+const SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Tiny Game Engine',
+  url: 'https://tinygameengine.jeevagames.com/',
+  image: 'https://tinygameengine.jeevagames.com/img/social-card.jpg',
+  description: DESCRIPTION,
+  applicationCategory: 'DeveloperApplication',
+  applicationSubCategory: 'Game engine',
+  operatingSystem: 'Web browser, Android, Windows',
+  installUrl: 'https://editor.jeevagames.com',
+  publisher: {'@type': 'Organization', name: 'Jeeva Games', url: 'https://jeevagames.com'},
+  offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+};
+
 export default function Home(): ReactNode {
   return (
-    <Layout title="Tiny Game Engine" description="A game engine and editor for 3D and 2D games that runs in your browser and on your phone, with physics, event sheets, TypeScript scripting and export to Android and the web.">
+    <Layout title="Free 3D and 2D game engine for your browser and phone" description={DESCRIPTION}>
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(SCHEMA)}</script>
+      </Head>
       <div className={styles.page}>
         <header className={styles.hero}>
           <div className={styles.heroText}>
