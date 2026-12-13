@@ -125,6 +125,13 @@ Gas, brake and steering come from your events or scripts (*Drive car*, see [Cust
 | **Steering** | 30 | Largest steering angle (degrees). |
 | **Grip** | 1 | Tyre grip. Lower = drifty, higher = sticky. |
 | **Brake** | 1 | Braking strength. |
+| **Drift mode** | Realistic | **Realistic** = a slide is tyre physics and costs speed. **Arcade** = the car can be thrown into a slide that keeps its speed. See [Drifting](#drifting). |
+| **Handbrake grip** | 0.4 | Realistic: friction of the back wheels while the handbrake locks them. Lower = the tail comes out further. |
+| **Drift angle** | 45 | Arcade, like the settings below: how far sideways the car settles while you steer into the drift (degrees, 5–80). |
+| **Drift turn rate** | 90 | How fast the nose turns at full steering (degrees per second). Higher = tighter drifts. |
+| **Drift min speed** | 4 | Slower than this (m/s) the car grips. |
+| **Auto drift speed** | 8 | Holding full steering above this speed (m/s) starts a drift without the handbrake. 0 = only with the handbrake. |
+| **Drift drag** | 1 | Speed lost per second (m/s) while drifting without gas. |
 | **Reverse speed** | 0 | Top speed in reverse (m/s). 0 = 60% of Speed. |
 | **Steer rate** | 0 | How fast the wheels turn toward full lock (degrees per second). 0 = default. |
 | **Steer at top speed** | 35 | Percent of the full steering angle kept at top speed. 100 = the same at any speed. |
@@ -141,6 +148,23 @@ Gas, brake and steering come from your events or scripts (*Drive car*, see [Cust
 Wheels are found automatically in models whose parts are named “wheel…” (like the Kenney car kit). Otherwise pick them in **Wheels**; without wheels it drives on 4 invisible wheels at the corners.
 
 With a **Path**, every car keeps two instance variables up to date: `progress` (laps driven, e.g. `1.4`) and `lap` (the lap it is on, from 1). Compare cars' `progress` to work out race positions. See the [Street Racer showcase](./showcase/street-racer).
+
+### Drifting {/* #drifting */}
+
+With **Drift mode** on **Realistic** the **handbrake** locks the back wheels: tap it while steering at speed and the tail swings out, hold it and the car spins around. Sliding scrubs off speed. Less **Grip** makes the whole car slide more.
+
+With **Arcade**, hold the **handbrake** and steer at speed, or just hold full steering above **Auto drift speed**: the car slides, keeps its speed and carves around the bend with the front wheels pointing against the turn. Steer into the drift to hold it, steer the other way to swing over, let go to straighten out. The brake, a crash or a wall ends it. Cars with **Driver** on **ai** don't drift.
+
+The handbrake is an event of yours: *Button is held* → *Simulate control* `handbrake` on the car, beside *Drive car*.
+
+| In events | What it tells |
+| --- | --- |
+| *Is drifting* | True while it slides. |
+| *On drift started*, *On drift ended* | Once per drift; swinging from side to side is one drift. Start and stop tyre smoke and sound here. |
+| `Car.driftTime` | Seconds of this drift; keeps the last drift's time after it ended, for a score. |
+| `Car.slideAngle` | How far sideways it is now (degrees, 0 = straight). |
+
+Scripts read `entity.behavior('car').isDrifting`, `.slideAngle` (negative = nose to the left) and `.driftTime`, and listen with `game.on('driftStart', …)` and `game.on('driftEnd', ({ entity, time }) => …)`.
 
 </Side>
 
